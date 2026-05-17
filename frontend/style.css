@@ -1,0 +1,293 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.top-header {
+    background: white;
+    width: 100%;
+}
+
+/* верхняя белая линия */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2% 20%;
+}
+
+/* логотип */
+.logo img {
+    height: 7rem;
+}
+
+/* телефон + время */
+.contacts {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.phone {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.time {
+    font-size: 0.75rem;
+    color: gray;
+}
+
+/* город */
+.location {
+    font-size: 0.9rem;
+}
+
+/*social*/ 
+.social-icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.social-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    border-left: 1px solid #e5e5e5;
+    border-right: 1px solid #e5e5e5;
+}
+
+.social-text {
+    font-size: 0.85rem;
+    color: #555;
+    max-width: 180px;
+    line-height: 1.2;
+}
+
+.social-icons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.icon {
+    width: 38px;
+    height: 38px;
+    display: inline-block;
+    border-radius: 50%;
+    background-size: 60%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 1px solid #e0e0e0;
+    transition: 0.25s ease;
+    background-color: #fff;
+}
+
+.icon:hover {
+    transform: translateY(-2px);
+    border-color: #c40000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+/* Telegram */
+.icon.telegram {
+    background-image: url("img/telegram.jpg");
+}
+
+/* WhatsApp */
+.icon.whatsapp {
+    background-image: url("img/whatsapp.jpg");
+}
+
+/* Max */
+.icon.max {
+    background-image: url("img/max.jpg");
+}
+
+.icon:hover {
+    transform: translateY(-2px);
+    border-color: #c40000;
+}
+
+
+
+
+
+/* кнопка */
+.callback-btn {
+    background: transparent;
+    color: #c40000;
+    border: 2px solid #c40000;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.callback-btn:hover {
+    background: #c40000;
+    color: white;
+}
+
+/* нижняя красная линия */
+.nav-bar {
+    background: #c40000;
+    display: flex;
+    justify-content: center;
+    gap: 4%;
+    padding: 1.2% 0;
+}
+
+.nav-bar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+    padding-bottom: 6px;
+}
+
+
+/* линия */
+.nav-bar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: white;
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+/* hover эффект */
+.nav-bar a:hover::after {
+    transform: scaleX(1);
+}
+
+/* main */
+.main {
+    padding: 0;
+    margin: 0;
+}
+
+/* Стиль для картитнки*/
+.hero {
+    width: 100%;
+    height: 60vh;
+    background-image: url("img/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* Текст ниже картинки*/
+.content {
+    padding: 1%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.content-text {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #0a0a0a;
+    max-width: 70%;
+}
+
+.content-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+
+.cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 3%;
+
+    width: 70%;          /* как у текста */
+    margin: 3% auto 0;   /* центрирование */
+}
+.card {
+    text-align: left;
+    width: 32%;
+    max-width: 500px;
+    transition: 0.3s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card p {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+}
+
+/*Кнопка  в блоках подробнее*/
+.more-btn {
+    display: inline-block;
+    margin-top: 8px;
+    color: #c40000;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.more-btn:hover {
+    text-decoration: underline;
+}
+
+/* footer */
+.footer {
+    padding: 2%;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
