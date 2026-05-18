@@ -307,3 +307,80 @@ body {
     text-align: center;
 }
 
+
+/* Блок с описанием */
+.card-description {
+    width: 70%;
+    margin: 3% auto 0;
+}
+
+.description-item {
+    margin-bottom: 2%;
+}
+
+.description-content {
+    flex: 1;
+}
+
+.description-text {
+    padding: 1.5%;
+    background: white;
+    border: 2px solid #c40000;
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.6;
+    border-radius: 5px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.description-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.description-number {
+    min-width: 35px;
+    height: 35px;
+    background: #c40000;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.description-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #c40000;
+}
+
+.description-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.description-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.description-text-body {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
