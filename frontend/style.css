@@ -234,16 +234,30 @@ body {
     display: flex;
     justify-content: space-between;
     gap: 3%;
-
+    
     width: 70%;          /* как у текста */
     margin: 3% auto 0;   /* центрирование */
 }
+
 .card {
     text-align: left;
     width: 32%;
     max-width: 500px;
     transition: 0.3s ease;
+
+    border-radius: 10px;
+    background: #fff;
+
+    border: 1px solid #e6e6e6;
+    box-shadow: none;
+
+    padding: 12px 14px 16px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
 }
+
 
 .card img {
     width: 100%;
@@ -253,30 +267,32 @@ body {
     transition: 0.3s ease;
 }
 
-.card:hover img {
-    transform: scale(1.05);
-}
-
 .card:hover {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18),
+                0 6px 12px rgba(0, 0, 0, 0.10),
+                0 -2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .card p {
-    margin-top: 10px;
+     margin: 10px 0 20px 0;
     font-size: 1rem;
     color: #333;
     font-weight: 500;
+
+    text-align: left; /* важно */
 }
+
 
 /*Кнопка  в блоках подробнее*/
 .more-btn {
+    margin-top: auto;  /* ключевой момент */
     display: inline-block;
-    margin-top: 8px;
+
     color: #c40000;
     text-decoration: none;
     font-size: 0.95rem;
-    font-weight: 500;
-    cursor: pointer;
+    font-weight: 700;
 }
 
 .more-btn:hover {
