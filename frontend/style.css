@@ -1,12 +1,45 @@
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+p {
+    color: #333;
+    font-weight: 400;
+}
+
+.content-title {
+    letter-spacing: 0.5px;
+}
+
+.nav-bar a {
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.phone {
+    font-weight: 600;
+    letter-spacing: 0.2px;
 }
 
 .top-header {
     background: white;
     width: 100%;
 }
+
+h1, h2, h3, h4, h5 {
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
 
 /* верхняя белая линия */
 .top-bar {
