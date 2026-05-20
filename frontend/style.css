@@ -417,3 +417,291 @@ h1, h2, h3, h4, h5 {
     font-size: 0.95rem;
     line-height: 1.6;
 }
+
+/* =========================
+    АДАПТИВ
+========================= */
+
+/* ---------- 1600px ---------- */
+@media (max-width: 1600px) {
+
+    .top-bar {
+        padding: 0.5% 10%;
+    }
+
+    .cards,
+    .content-text,
+    .card-description {
+        width: 85%;
+    }
+}
+
+
+/* ---------- 1200px ---------- */
+@media (max-width: 1200px) {
+
+    .top-bar {
+        padding: 1% 5%;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .logo img {
+        height: 6rem;
+    }
+
+    .social-block {
+        border: none;
+        padding: 0;
+    }
+
+    .cards {
+        width: 90%;
+        gap: 20px;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    .content-text {
+        max-width: 90%;
+    }
+
+    .card-description {
+        width: 90%;
+    }
+}
+
+
+/* ---------- 992px ---------- */
+@media (max-width: 992px) {
+
+    .nav-bar {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 18px 20px;
+    }
+
+    .hero {
+        height: 50vh;
+    }
+
+    .hero-content h1 {
+        font-size: 2.4rem;
+        padding: 0 20px;
+    }
+
+    .content-title {
+        font-size: 1.8rem;
+    }
+
+    .cards {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .card {
+        width: 48%;
+    }
+
+    .description-images {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ---------- 768px ---------- */
+@media (max-width: 768px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .contacts,
+    .location,
+    .social-block {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .social-block {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .social-text {
+        max-width: 100%;
+    }
+
+    .nav-bar {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 0;
+    }
+
+    .hero {
+        height: 42vh;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    .content {
+        padding: 30px 20px;
+    }
+
+    .content-title {
+        font-size: 1.6rem;
+    }
+
+    .content-text {
+        max-width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .cards {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .card img {
+        height: 260px;
+    }
+
+    .card-description {
+        width: 100%;
+    }
+
+    .description-text {
+        padding: 20px;
+    }
+
+    .description-images {
+        grid-template-columns: 1fr;
+    }
+
+    .description-img {
+        height: 240px;
+    }
+}
+
+
+/* ---------- 576px ---------- */
+@media (max-width: 576px) {
+
+    .logo img {
+        height: 5rem;
+    }
+
+    .phone {
+        font-size: 1rem;
+    }
+
+    .time,
+    .location,
+    .social-text {
+        font-size: 0.8rem;
+    }
+
+    .callback-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .hero {
+        height: 36vh;
+    }
+
+    .hero-content h1 {
+        font-size: 1.7rem;
+    }
+
+    .content-title {
+        font-size: 1.4rem;
+    }
+
+    .card {
+        padding: 10px;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    .card p {
+        font-size: 0.95rem;
+    }
+
+    .more-btn {
+        font-size: 0.9rem;
+    }
+
+    .description-header {
+        align-items: flex-start;
+    }
+
+    .description-title {
+        font-size: 1rem;
+    }
+
+    .description-text-body {
+        font-size: 0.9rem;
+    }
+
+    .footer {
+        padding: 25px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ---------- 400px ---------- */
+@media (max-width: 400px) {
+
+    .hero-content h1 {
+        font-size: 1.4rem;
+    }
+
+    .content-title {
+        font-size: 1.2rem;
+    }
+
+    .card img {
+        height: 190px;
+    }
+
+    .icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .callback-btn {
+        padding: 12px 18px;
+        font-size: 0.9rem;
+    }
+}
