@@ -88,12 +88,40 @@ const cardData = {
             text: "Обеспечение максимальной эффективности и долговечности агросооружений",
             imgs: ["img/angar.jpg", "img/angar2.jpg"]
         }
+    ],
+     4: [
+        {
+            title: "Зернохранилища",
+            text: "Строительство зернохранилищ и складских комплексов для хранения урожая",
+            imgs: ["img/angar.jpg", "img/angar2.jpg"]
+        },
+        {
+            title: "Животноводческие фермы",
+            text: "Возведение современных животноводческих ферм с оптимальными условиями",
+            imgs: ["img/angar.jpg"]
+        },
+        {
+            title: "Оросительные системы",
+            text: "Проектирование оросительных систем и сельскохозяйственных сооружений",
+            imgs: ["img/angar.jpg", "img/angar2.jpg", "img/angar3.jpg"]
+        },
+        {
+            title: "Устойчивые материалы",
+            text: "Применение специальных материалов, устойчивых к влаге и перепадам температур",
+            imgs: ["img/angar.jpg"]
+        },
+        {
+            title: "Эффективность агросооружений",
+            text: "Обеспечение максимальной эффективности и долговечности агросооружений",
+            imgs: ["img/angar.jpg", "img/angar2.jpg"]
+        }
     ]
 };
 
 // Получаем все карточки
 const cards = document.querySelectorAll('.card');
 const descriptionList = document.getElementById('description-list');
+const descriptionBlock = document.querySelector('.card-description'); // Элемент, к которому будем скроллить
 
 // Функция для отображения описания
 function displayDescription(cardId) {
@@ -128,13 +156,30 @@ function displayDescription(cardId) {
     });
 }
 
-// Устанавливаем текст первой карточки по умолчанию
-cards[0].classList.add('active');
-displayDescription(1);
+// Функция плавной прокрутки к блоку описания
+function scrollToDescription() {
+    if (descriptionBlock) {
+        descriptionBlock.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start' 
+        });
+    }
+}
 
-// Добавляем слушатели событий
+// Устанавливаем текст первой карточки по умолчанию
+if (cards.length > 0) {
+    cards[0].classList.add('active');
+    displayDescription(1);
+}
+
+// Добавляем слушатели событий на карточки (переключение контента)
 cards.forEach(card => {
     card.addEventListener('click', (e) => {
+        // Если клик был по кнопке "Подробнее" — не переключаем карточку, обработка будет ниже
+        if (e.target.closest('.more-btn')) {
+            return;
+        }
+        
         e.preventDefault();
         
         cards.forEach(c => c.classList.remove('active'));
@@ -142,5 +187,28 @@ cards.forEach(card => {
         
         const cardId = card.getAttribute('data-id');
         displayDescription(cardId);
+    });
+});
+
+// Добавляем слушатели событий на кнопки "Подробнее"
+const moreButtons = document.querySelectorAll('.more-btn');
+moreButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Находим родительскую карточку
+        const parentCard = e.target.closest('.card');
+        if (parentCard) {
+            // Убираем active у всех и добавляем текущей
+            cards.forEach(c => c.classList.remove('active'));
+            parentCard.classList.add('active');
+            
+            // Получаем ID и отображаем описание
+            const cardId = parentCard.getAttribute('data-id');
+            displayDescription(cardId);
+        }
+        
+        // Прокручиваем к блоку с описанием
+        scrollToDescription();
     });
 });
