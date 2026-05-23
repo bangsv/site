@@ -9,8 +9,9 @@ html, body {
 body {
     margin: 0;
     font-family: "Manrope", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.7;
+    /* Жидкий шрифт: от 18px на мобильных до 16px на десктопе */
+    font-size: clamp(18px, 4.5vw, 16px);
+    line-height: 1.6;
     color: #1a1a1a;
     background: #ffffff;
     -webkit-font-smoothing: antialiased;
@@ -20,10 +21,12 @@ body {
 p {
     color: #333;
     font-weight: 400;
+    margin: 0 0 15px 0;
 }
 
 .content-title {
     letter-spacing: 0.5px;
+    margin: 0 0 20px 0;
 }
 
 .nav-bar a {
@@ -36,7 +39,7 @@ p {
     font-weight: 600;
     letter-spacing: 0.2px;
     line-height: 1.3;
-    margin: 2px; /* Исправлено: убрана единица измерения, вызывавшая ошибку парсинга */
+    margin: 2px;
 }
 
 .top-header {
@@ -48,78 +51,76 @@ h1, h2, h3, h4, h5 {
     font-family: "Playfair Display", serif;
     font-weight: 600;
     letter-spacing: 0.3px;
+    margin: 0 0 15px 0;
+    line-height: 1.3;
 }
 
-/* верхняя белая линия */
+/* --- ВЕРХНЯЯ ЧАСТЬ (DESKTOP) --- */
 .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.2% 20%;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-/* логотип */
 .logo img {
-    height: 7rem;
+    height: clamp(45px, 12vw, 60px);
 }
 
-/* телефон + время */
 .contacts {
     display: flex;
     flex-direction: column;
-    text-align: center;
+    text-align: right;
 }
 
 .phone {
-    font-size: 1.1rem;
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
     font-weight: bold;
+    color: #1a1a1a;
+    text-decoration: none;
+    display: block;
 }
 
 .time {
-    font-size: 0.75rem;
-    color: gray;
+    font-size: 0.85rem;
+    color: #666;
 }
 
-/* город */
 .location {
-    font-size: 0.9rem;
-}
-
-/*social*/ 
-.social-icons {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 500;
 }
 
 .social-block {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 0 10px;
+    padding: 0 15px;
     border-left: 1px solid #e5e5e5;
     border-right: 1px solid #e5e5e5;
 }
 
 .social-text {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: #555;
     max-width: 180px;
-    line-height: 1.2;
+    line-height: 1.3;
 }
 
 .social-icons {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     align-items: center;
 }
 
 .icon {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     display: inline-block;
     border-radius: 50%;
-    background-size: 60%;
+    background-size: 55%;
     background-repeat: no-repeat;
     background-position: center;
     border: 1px solid #e0e0e0;
@@ -132,36 +133,22 @@ h1, h2, h3, h4, h5 {
     border-color: #c40000;
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
-/* Telegram */
-.icon.telegram {
-    background-image: url("img/telegram.jpg");
-}
 
-/* WhatsApp */
-.icon.whatsapp {
-    background-image: url("img/whatsapp.jpg");
-}
+.icon.telegram { background-image: url("img/telegram.jpg"); }
+.icon.whatsapp { background-image: url("img/whatsapp.jpg"); }
+.icon.max { background-image: url("img/max.jpg"); }
 
-/* Max */
-.icon.max {
-    background-image: url("img/max.jpg");
-}
-
-.icon:hover {
-    transform: translateY(-2px);
-    border-color: #c40000;
-}
-
-/* кнопка */
 .callback-btn {
     background: transparent;
     color: #c40000;
     border: 2px solid #c40000;
-    padding: 0.6rem 1.4rem;
+    padding: 12px 28px;
     border-radius: 50px;
     cursor: pointer;
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 1rem;
     transition: 0.3s ease;
+    min-height: 48px; /* Удобно нажимать пальцем */
 }
 
 .callback-btn:hover {
@@ -169,25 +156,28 @@ h1, h2, h3, h4, h5 {
     color: white;
 }
 
-/* нижняя красная линия */
+/* МЕНЮ */
 .nav-bar {
     background: #c40000;
     display: flex;
     justify-content: center;
-    gap: 4%;
-    padding: 1.2% 0;
+    gap: 25px;
+    padding: 15px 0;
+    flex-wrap: wrap;
 }
 
 .nav-bar a {
     color: white;
     text-decoration: none;
     font-weight: 500;
-    font-size: 1rem;
+    font-size: 1.05rem;
     position: relative;
-    padding-bottom: 6px;
+    padding: 8px 5px;
+    min-height: 44px; /* Tap target для мобильных */
+    display: flex;
+    align-items: center;
 }
 
-/* линия */
 .nav-bar a::after {
     content: "";
     position: absolute;
@@ -201,21 +191,14 @@ h1, h2, h3, h4, h5 {
     transition: transform 0.3s ease;
 }
 
-/* hover эффект */
 .nav-bar a:hover::after {
     transform: scaleX(1);
 }
 
-/* main */
-.main {
-    padding: 0;
-    margin: 0;
-}
-
-/* Стиль для картинки */
+/* --- ГЛАВНЫЙ ЭКРАН (HERO) --- */
 .hero {
     width: 100%;
-    height: 60vh;
+    min-height: 60vh;
     background-image: url("img/hero.jpg");
     background-size: cover;
     background-position: center;
@@ -223,6 +206,7 @@ h1, h2, h3, h4, h5 {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px 0;
 }
 
 .hero-content {
@@ -230,7 +214,9 @@ h1, h2, h3, h4, h5 {
     z-index: 2;
     color: white;
     text-align: center;
-    padding: 0 20px; /* Добавлено для безопасного отступа текста на мобильных */
+    padding: 0 20px;
+    max-width: 900px;
+    width: 100%;
 }
 
 .hero::before {
@@ -240,140 +226,139 @@ h1, h2, h3, h4, h5 {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.6);
     z-index: 1;
 }
 
-.hero-subtitle {
-    font-size: 1.15rem;
-    line-height: 1.7;
-    color: rgba(255,255,255,0.9);
-    max-width: 760px;
-    margin: 0 auto 35px;
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
 }
 
-/* Текст ниже картинки */
+.hero-subtitle {
+    font-size: clamp(1.1rem, 4vw, 1.25rem);
+    line-height: 1.6;
+    color: rgba(255,255,255,0.95);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* --- КОНТЕНТ --- */
 .content {
-    padding: 1%;
+    padding: clamp(40px, 8vw, 80px) 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
 }
 
-.content-text {
-    font-size: 1rem;
-    line-height: 1.5;
-    color: #0a0a0a;
-    max-width: 70%;
-}
-
 .content-title {
-    font-size: 2rem;
-    margin-bottom: 1rem;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    margin-bottom: 25px;
 }
 
+.content-text {
+    font-size: clamp(1.1rem, 4vw, 1.15rem);
+    line-height: 1.7;
+    color: #333;
+    max-width: 800px;
+    margin-bottom: 40px;
+}
+
+/* КАРТОЧКИ */
 .cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-    width: 70%;
-    margin: 3% auto 0;
-    align-items: stretch;
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .card {
     text-align: left;
-    width: auto;
-    max-width: none;
-    transition: 0.3s ease;
-    border-radius: 10px;
     background: #fff;
-    border: 1px solid #e6e6e6;
-    box-shadow: none;
-    padding: 12px 14px 16px;
-    box-sizing: border-box;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    border-color: #c40000;
 }
 
 .card img {
     width: 100%;
-    height: 250px;
+    height: clamp(180px, 45vw, 220px);
     object-fit: cover;
-    border-radius: 10px;
-    transition: 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18),
-                0 6px 12px rgba(0, 0, 0, 0.10),
-                0 -2px 6px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
 
 .card p {
-     margin: 10px 0 20px 0;
-    font-size: 1rem;
-    color: #333;
+    font-size: clamp(1rem, 3.5vw, 1.05rem);
     font-weight: 500;
-    text-align: left;
+    margin-bottom: 20px;
+    flex-grow: 1;
 }
 
-/*Кнопка  в блоках подробнее */
 .more-btn {
-    margin-top: auto;
     display: inline-block;
     color: #c40000;
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: clamp(1rem, 3vw, 1rem);
     font-weight: 700;
+    margin-top: auto;
+    padding: 10px 0;
+    min-height: 44px;
 }
 
 .more-btn:hover {
     text-decoration: underline;
 }
 
-
-/* Блок с описанием */
+/* ОПИСАНИЕ (Dynamic Block) */
 .card-description {
-    width: 70%;
-    margin: 3% auto 0;
+    width: 100%;
+    max-width: 1000px;
+    margin: 50px auto 0;
+    padding: 0 20px;
 }
 
 .description-item {
-    margin-bottom: 2%;
-}
-
-.description-content {
-    flex: 1;
+    margin-bottom: 35px;
 }
 
 .description-text {
-    padding: 1.5%;
+    padding: 25px;
     background: white;
-    border: 2px solid #c40000;
-    font-size: 1rem;
+    border: 1px solid #eee;
+    border-left: 4px solid #c40000;
+    font-size: clamp(1.05rem, 3.5vw, 1.1rem);
     color: #333;
-    line-height: 1.6;
-    border-radius: 5px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
+    line-height: 1.7;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
 }
 
 .description-header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 15px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e0e0e0;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .description-number {
-    min-width: 35px;
-    height: 35px;
+    min-width: 40px;
+    height: 40px;
     background: #c40000;
     color: white;
     border-radius: 50%;
@@ -381,359 +366,60 @@ h1, h2, h3, h4, h5 {
     align-items: center;
     justify-content: center;
     font-weight: bold;
-    font-size: 1rem;
+    font-size: 1.1rem;
     flex-shrink: 0;
 }
 
 .description-title {
     margin: 0;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #c40000;
+    font-size: clamp(1.2rem, 4vw, 1.4rem);
+    font-weight: 700;
+    color: #1a1a1a;
 }
 
 .description-images {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .description-img {
     width: 100%;
-    height: 200px;
+    height: clamp(180px, 45vw, 220px);
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 8px;
 }
 
-.description-text-body {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.6;
-}
-
-/* =========================
-    АДАПТИВ
-========================= */
-
-/* ---------- 1600px ---------- */
-@media (max-width: 1600px) {
-    .top-bar {
-        padding: 0.5% 10%;
-    }
-
-    .cards,
-    .content-text,
-    .card-description {
-        width: 85%;
-    }
-}
-
-/* ---------- 1200px ---------- */
-@media (max-width: 1200px) {
-    .top-bar {
-        padding: 1% 5%;
-        gap: 20px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .logo {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-    }
-
-    .logo img {
-        height: 6rem;
-    }
-
-    .social-block {
-        border: none;
-        padding: 0;
-    }
-
-    .cards {
-        width: 90%;
-        gap: 20px;
-    }
-
-    .card img {
-        height: 220px;
-    }
-
-    .content-text {
-        max-width: 90%;
-    }
-
-    .card-description {
-        width: 90%;
-    }
-}
-
-/* ---------- 992px ---------- */
-@media (max-width: 992px) {
-    .nav-bar {
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 18px 20px;
-    }
-
-    .hero {
-        height: 50vh;
-    }
-
-    .hero-content h1 {
-        font-size: 2.4rem;
-        padding: 0 20px;
-    }
-
-    .content-title {
-        font-size: 1.8rem;
-    }
-
-    .cards {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px;
-        width: 70%;
-        margin: 3% auto 0;
-    }
-
-    .card {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        min-width: 0;
-        border-radius: 10px;
-        background: #fff;
-        border: 1px solid #e6e6e6;
-        padding: 12px 14px 16px;
-        box-sizing: border-box;
-        transition: 0.3s ease;
-    }
-
-    .description-images {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* ---------- 768px ---------- */
-@media (max-width: 768px) {
-    body {
-        font-size: 15px;
-    }
-
-    .top-bar {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 18px;
-        padding: 20px;
-    }
-
-    .contacts,
-    .location,
-    .social-block {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .social-block {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .social-text {
-        max-width: 100%;
-    }
-
-    .nav-bar {
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-        padding: 20px 0;
-    }
-
-    .hero {
-        height: 42vh;
-    }
-
-    .hero-content h1 {
-        font-size: 2rem;
-        line-height: 1.2;
-    }
-
-    .content {
-        padding: 30px 20px;
-    }
-
-    .content-title {
-        font-size: 1.6rem;
-    }
-
-    .content-text {
-        max-width: 100%;
-        font-size: 0.95rem;
-    }
-
-    .cards {
-        width: 100%;
-        grid-template-columns: 1fr; /* Исправлено: карточки выстраиваются в 1 колонку на планшетах/мобильных */
-    }
-
-    .card img {
-        height: 240px; /* Исправлено: убран дублирующий конфликтующий стиль */
-    }
-
-    .card-description {
-        width: 100%;
-    }
-
-    .description-text {
-        padding: 20px;
-    }
-
-    .description-images {
-        grid-template-columns: 1fr;
-    }
-
-    .description-img {
-        height: 240px;
-    }
-}
-
-/* ---------- 576px ---------- */
-@media (max-width: 576px) {
-    .logo img {
-        height: 5rem;
-    }
-
-    .phone {
-        font-size: 1rem;
-    }
-
-    .time,
-    .location,
-    .social-text {
-        font-size: 0.8rem;
-    }
-
-    .callback-btn {
-        width: 100%;
-        max-width: 300px;
-    }
-
-    .hero {
-        height: 36vh;
-    }
-
-    .hero-content h1 {
-        font-size: 1.7rem;
-    }
-
-    .content-title {
-        font-size: 1.4rem;
-    }
-
-    .card {
-        padding: 10px;
-    }
-
-    .card img {
-        height: 220px;
-    }
-
-    .card p {
-        font-size: 0.95rem;
-    }
-
-    .more-btn {
-        font-size: 0.9rem;
-    }
-
-    .description-header {
-        align-items: flex-start;
-    }
-
-    .description-title {
-        font-size: 1rem;
-    }
-
-    .description-text-body {
-        font-size: 0.9rem;
-    }
-}
-
-/* ---------- 400px ---------- */
-@media (max-width: 400px) {
-    .hero-content h1 {
-        font-size: 1.4rem;
-    }
-
-    .content-title {
-        font-size: 1.2rem;
-    }
-
-    .card img {
-        height: 190px;
-    }
-
-    .icon {
-        width: 34px;
-        height: 34px;
-    }
-
-    .callback-btn {
-        padding: 12px 18px;
-        font-size: 0.9rem;
-    }
-}
-
-
-/* =========================
-    FOOTER — 2 КОЛОНКИ
-========================= */
-
+/* FOOTER */
 .footer {
     background: #111;
     color: #fff;
-    padding: 60px 20px 0;
-    font-size: 0.95rem;
+    padding: clamp(40px, 8vw, 80px) 20px 30px;
+    font-size: 1rem;
     line-height: 1.6;
 }
 
 .footer-container {
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    /* Исправлено: ровно 2 колонки одинаковой ширины */
     grid-template-columns: 1fr 1fr;
     gap: 40px;
-    padding-bottom: 40px;
+    padding-bottom: 30px;
     border-bottom: 1px solid rgba(255,255,255,0.1);
-    align-items: start; /* Выравнивание колонок по верхнему краю */
 }
 
-/* Колонки футера */
-.footer-col {
-    display: flex;
-    flex-direction: column;
-}
-
-/* Выравнивание заголовков */
 .footer-title {
     font-family: "Playfair Display", serif;
-    font-size: 1.2rem;
-    font-weight: 600;
+    font-size: clamp(1.3rem, 4vw, 1.5rem);
     color: #fff;
-    margin: 0 0 20px;
-    padding-bottom: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
     border-bottom: 2px solid #c40000;
     display: inline-block;
 }
 
-/* Списки ссылок */
 .footer-list {
     list-style: none;
     padding: 0;
@@ -744,123 +430,306 @@ h1, h2, h3, h4, h5 {
     margin-bottom: 12px;
 }
 
-.footer-list a {
+.footer-list a, .contact-list span, .contact-list a {
     color: rgba(255,255,255,0.75);
     text-decoration: none;
-    transition: 0.2s ease;
+    font-size: clamp(1rem, 3.5vw, 1.05rem);
+    transition: 0.2s;
     display: inline-block;
 }
 
-.footer-list a:hover {
+.footer-list a:hover, .contact-list a:hover {
     color: #c40000;
-    transform: translateX(4px);
 }
 
-/* Контакты */
 .contact-list .contact-item {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 14px;
-    color: rgba(255,255,255,0.75);
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
 }
 
-.contact-icon {
-    font-size: 1.1rem;
-    min-width: 20px;
-    margin-top: 2px;
-}
-
-.contact-list a {
-    color: rgba(255,255,255,0.75);
-    text-decoration: none;
-    transition: 0.2s ease;
-}
-
-.contact-list a:hover {
-    color: #c40000;
-}
-
-/* Нижняя полоса */
 .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 25px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 20px 0 30px;
+    color: rgba(255,255,255,0.5);
     font-size: 0.9rem;
-    color: rgba(255,255,255,0.6);
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .footer-legal {
     display: flex;
-    gap: 25px;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .footer-legal a {
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.5);
     text-decoration: none;
-    transition: 0.2s ease;
 }
 
-.footer-legal a:hover {
-    color: #c40000;
-}
+/* =========================================
+   МОБИЛЬНЫЕ СТИЛИ — АГРЕССИВНО КРУПНЫЕ
+   ========================================= */
 
-/* =========================
-    АДАПТИВ ДЛЯ 2 КОЛОНОК
-========================= */
-
-/* Планшеты: колонки остаются рядом, но с меньшим отступом */
+/* Планшеты и большие телефоны */
 @media (max-width: 992px) {
-    .footer-container {
-        gap: 30px;
-    }
-}
-
-/* Мобильные: колонки становятся одна под другой */
-@media (max-width: 768px) {
-    .footer {
-        padding: 40px 20px 0;
+    .cards {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        padding: 0 10px;
     }
     
     .footer-container {
-        grid-template-columns: 1fr; /* Одна колонка */
+        grid-template-columns: 1fr;
+        gap: 35px;
         text-align: center;
-        gap: 30px;
     }
     
     .footer-title {
-        margin: 0 auto 20px;
-    }
-    
-    .footer-list li {
-        display: flex;
-        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
     }
     
     .contact-list .contact-item {
         justify-content: center;
-        flex-wrap: wrap;
+    }
+}
+
+/* iPhone 12 Pro и аналогичные (390-480px) */
+@media (max-width: 480px) {
+    /* БАЗА: очень крупный шрифт */
+    body {
+        font-size: 19px !important;
+        line-height: 1.65;
+    }
+    
+    /* ШАПКА */
+    .top-bar {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .logo img {
+        height: 48px;
+    }
+    
+    .phone {
+        font-size: 1.4rem !important;
+        font-weight: 700;
+    }
+    
+    .time, .location {
+        font-size: 1rem;
+    }
+    
+    .social-text {
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+    
+    .icon {
+        width: 46px;
+        height: 46px;
+    }
+    
+    .callback-btn {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px 20px;
+        font-size: 1.15rem !important;
+        font-weight: 700;
+    }
+    
+    /* МЕНЮ */
+    .nav-bar {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+    }
+    
+    .nav-bar a {
+        width: 100%;
+        padding: 18px 15px;
+        font-size: 1.25rem !important;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+        justify-content: center;
+        text-align: center;
+    }
+    
+    /* HERO */
+    .hero {
+        min-height: 45vh;
+        padding: 30px 0;
+    }
+    
+    .hero h1 {
+        font-size: 2.1rem !important;
+        line-height: 1.25;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.15rem !important;
+        line-height: 1.6;
+    }
+    
+    /* КОНТЕНТ */
+    .content {
+        padding: 45px 18px;
+    }
+    
+    .content-title {
+        font-size: 1.95rem !important;
+        margin-bottom: 22px;
+    }
+    
+    .content-text {
+        font-size: 1.2rem !important;
+        line-height: 1.7;
+        margin-bottom: 35px;
+    }
+    
+    /* КАРТОЧКИ */
+    .cards {
+        gap: 22px;
+        padding: 0 5px;
+    }
+    
+    .card {
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+    
+    .card img {
+        height: 200px;
+        border-radius: 10px;
+    }
+    
+    .card p {
+        font-size: 1.15rem !important;
+        margin-bottom: 18px;
+    }
+    
+    .more-btn {
+        font-size: 1.15rem !important;
+        padding: 12px 0;
+    }
+    
+    /* ОПИСАНИЕ */
+    .card-description {
+        padding: 0 15px;
+        margin-top: 45px;
+    }
+    
+    .description-text {
+        padding: 22px 18px;
+        font-size: 1.15rem !important;
+        border-radius: 12px;
+    }
+    
+    .description-title {
+        font-size: 1.35rem !important;
+    }
+    
+    .description-number {
+        width: 42px;
+        height: 42px;
+        font-size: 1.15rem;
+    }
+    
+    .description-img {
+        height: 190px;
+        border-radius: 10px;
+    }
+    
+    /* FOOTER */
+    .footer {
+        padding: 45px 18px 25px;
+        text-align: center;
+    }
+    
+    .footer-title {
+        font-size: 1.45rem !important;
+        margin-bottom: 22px;
+    }
+    
+    .footer-list li {
+        margin-bottom: 14px;
+    }
+    
+    .footer-list a, .contact-list a {
+        font-size: 1.1rem !important;
+    }
+    
+    .contact-list .contact-item {
+        font-size: 1.1rem !important;
+        justify-content: center;
+    }
+    
+    .contact-icon {
+        font-size: 1.2rem;
     }
     
     .footer-bottom {
         flex-direction: column;
-        gap: 15px;
         text-align: center;
+        padding-top: 25px;
+        font-size: 0.95rem;
     }
     
     .footer-legal {
         flex-direction: column;
-        gap: 8px;
+        gap: 12px;
     }
 }
 
-@media (max-width: 480px) {
-    .footer-title {
-        font-size: 1.1rem;
+/* Очень маленькие экраны (старые iPhone, SE) */
+@media (max-width: 375px) {
+    body {
+        font-size: 18px !important;
     }
     
-    .footer-bottom {
-        font-size: 0.85rem;
+    .hero h1 {
+        font-size: 1.95rem !important;
+    }
+    
+    .content-title {
+        font-size: 1.8rem !important;
+    }
+    
+    .content-text {
+        font-size: 1.15rem !important;
+    }
+    
+    .card img {
+        height: 185px;
+    }
+    
+    .description-img {
+        height: 175px;
+    }
+}
+
+/* Улучшения для тач-интерфейсов */
+@media (hover: none) and (pointer: coarse) {
+    a, button, .icon, .more-btn, .callback-btn {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .nav-bar a {
+        min-height: 52px;
+    }
+    
+    .card {
+        margin-bottom: 5px;
     }
 }
