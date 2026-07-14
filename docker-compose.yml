@@ -1,7 +1,11 @@
 services:
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: flask_backend
+    ports:
+      - "5000:5000"
 
   nginx:
     image: nginx:alpine
