@@ -1,177 +1,119 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>My Site</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Строительство домов, коммерческих и промышленных объектов под ключ в Белгороде и области.">
+  <title>СтройГарант — строительство под ключ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="header" id="top">
+    <div class="header__inner container">
+      <a class="brand" href="#top" aria-label="СтройГарант — на главную">
+        <img src="img/logo.png" alt="Логотип СтройГарант">
+      </a>
 
-<header class="top-header">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="sr-only">Открыть меню</span><span></span><span></span><span></span>
+      </button>
 
-    <div class="top-bar">
+      <nav class="navigation" id="site-navigation" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#about">О компании</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
 
-        <div class="logo">
-            <img src="img/logo.png" alt="logo">
-        </div>
-
-        <div class="contacts">
-            <div class="phone">+7 (920) 206-12-40</div>
-            <div class="phone">+7 (910) 228-64-91</div>
-            <div class="time">ежедневно с 9:00 - 20:00</div>
-        </div>
-
-        <div class="location">
-            г. Белгород
-        </div>
-
-        <div class="social-block">
-            <span class="social-text">С нами можно связаться в мессенджерах</span>
-
-            <div class="social-icons">
-                <a href="#" class="icon telegram" title="Telegram"></a>
-                <a href="#" class="icon whatsapp" title="WhatsApp"></a>
-                <a href="#" class="icon max" title="Max"></a>
-            </div>
-        </div>
-
-        <button class="callback-btn">Заказать звонок</button>
-
+      <div class="header__actions">
+        <a class="phone-link" href="tel:+79202061240">+7 (920) 206-12-40</a>
+        <button class="button button--small" type="button" data-modal-open>Обсудить проект</button>
+      </div>
     </div>
+  </header>
 
-    <div class="nav-bar">
-        <a href="#">Готовые проекты</a>
-        <a href="#">Услуги</a>
-        <a href="#">О компании</a>
-        <a href="#">Контакты</a>
-    </div>
-
-</header>
-
-<main class="main">
-
-    <section class="hero">
-        <div class="hero-content">
-        <!-- <h1>Строительство домов и коттеджей под ключ в Белгороде, а также строительство производственных и торговых помещений. Изготовление и монтаж металлоконструкций.</h1>
-        -->
-                <h1>
-            Строительство домов и коммерческих объектов под ключ
-        </h1>
-
-        <p class="hero-subtitle">
-            Коттеджи, производственные и торговые помещения,
-            изготовление и монтаж металлоконструкций в Белгороде и области.
-        </p>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <p class="eyebrow">Белгород и Белгородская область</p>
+        <h1 id="hero-title">Строим надёжные объекты <em>под ключ</em></h1>
+        <p class="hero__lead">От уютного дома до промышленного комплекса — берём на себя весь путь от идеи и проекта до сдачи объекта.</p>
+        <div class="hero__buttons">
+          <a class="button" href="#services">Выбрать услугу <span>→</span></a>
+          <a class="hero__phone" href="tel:+79202286491">Позвонить нам <span>+7 (910) 228-64-91</span></a>
         </div>
+        <ul class="hero__facts" aria-label="Преимущества">
+          <li><strong>10+ лет</strong><span>строительного опыта</span></li>
+          <li><strong>Полный цикл</strong><span>один подрядчик</span></li>
+          <li><strong>По договору</strong><span>прозрачные условия</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section class="content">
-
-        <h2 class="content-title">
-            Современные строительные технологии
-        </h2>
-
-        <p class="content-text">
-            Мы предлагаем заказать проекты гражданских, промышленных и сельскохозяйственных построек для строительства в Белгороде и Белгородской области. Строительство начинается с выбора плана, устройства фундамента и завершается возведением стен и крыши.
-        </p>
-
-<div class="cards">
-
-    <div class="card" data-id="1">
-        <img src="img/home.jpg" alt="">
-        <p>Строительство домов, бань, беседок, веранд и хозблоков.</p>
-        <a href="#" class="more-btn">Подробнее →</a>
-    </div>
-
-    <div class="card" data-id="2">
-        <img src="img/angar.jpg" alt="">
-        <p>Изготовление и монтаж металлоконструкций.</p>
-        <a href="#" class="more-btn">Подробнее →</a>
-    </div>
-
-    <div class="card" data-id="3">
-        <img src="img/3.jpg" alt="">
-        <p>Строительство производственных и торговых зданий.</p>
-        <a href="#" class="more-btn">Подробнее →</a>
-    </div>
-
-
-    <div class="card" data-id="4">
-    <img src="img/steel.jpg" alt="">
-    <p>
-        Изготовление и монтаж емкостей, теплообменников и производственных линий из нержавеющей стали.
-    </p>
-    <a href="#" class="more-btn">Подробнее →</a>
-</div>
-</div>
-
-<!-- Новый блок с динамическим текстом -->
-<div class="card-description">
-    <div id="description-list"></div>
-</div>
-
+    <section class="intro section" id="about" aria-labelledby="about-title">
+      <div class="container intro__grid">
+        <div>
+          <p class="eyebrow eyebrow--dark">О компании</p>
+          <h2 id="about-title">Строительство, в котором важна каждая деталь</h2>
+        </div>
+        <div class="intro__text">
+          <p>Проектируем и строим жилые, коммерческие и производственные объекты. Работаем последовательно: изучаем задачу, рассчитываем смету, организуем строительство и контролируем качество на каждом этапе.</p>
+          <a class="text-link" href="#contacts">Получить консультацию <span>→</span></a>
+        </div>
+      </div>
     </section>
 
-</main>
-
-<footer class="footer">
-    <div class="footer-container">
-        <!-- Колонка 3: Услуги -->
-        <div class="footer-col footer-links">
-            <h4 class="footer-title">Услуги</h4>
-            <ul class="footer-list">
-                <li><a href="#">Строительство домов</a></li>
-                <li><a href="#">Металлоконструкции</a></li>
-                <li><a href="#">Промышленные объекты</a></li>
-                <li><a href="#">Сельхозсооружения</a></li>
-                <li><a href="#">Проектирование</a></li>
-            </ul>
+    <section class="services section section--muted" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow--dark">Направления работы</p><h2 id="services-title">Решения для задач любого масштаба</h2></div>
+          <p>Выберите направление, чтобы увидеть, чем мы можем помочь.</p>
         </div>
-
-        <!-- Колонка 4: Контакты -->
-        <div class="footer-col footer-contacts">
-            <h4 class="footer-title">Контакты</h4>
-            <ul class="footer-list contact-list">
-                <li class="contact-item">
-                    <span class="contact-icon">📍</span>
-                    <span>г. Белгород, ул. Строителей, 15</span>
-                </li>
-                <li class="contact-item">
-                    <span class="contact-icon">📞</span>
-                    <a href="tel:+79202061240">+7 (920) 206-12-40</a>
-                </li>
-                <li class="contact-item">
-                    <span class="contact-icon">📞</span>
-                    <a href="tel:+79102286491">+7 (910) 228-64-91</a>
-                </li>
-                <li class="contact-item">
-                    <span class="contact-icon">✉️</span>
-                    <a href="mailto:info@mysite.ru">info@mysite.ru</a>
-                </li>
-                <li class="contact-item">
-                    <span class="contact-icon">🕒</span>
-                    <span>Пн-Вс: 9:00 — 20:00</span>
-                </li>
-            </ul>
-           
+        <div class="service-grid">
+          <article class="service-card is-active" data-service="home" tabindex="0">
+            <img src="img/home.jpg" alt="Современный загородный дом">
+            <div class="service-card__body"><span class="service-card__number">01</span><h3>Частное строительство</h3><p>Дома, бани, беседки, веранды и хозяйственные постройки.</p><button type="button">Подробнее <span>→</span></button></div>
+          </article>
+          <article class="service-card" data-service="metal" tabindex="0">
+            <img src="img/angar.jpg" alt="Металлический ангар">
+            <div class="service-card__body"><span class="service-card__number">02</span><h3>Металлоконструкции</h3><p>Изготовление и монтаж надёжных конструкций для бизнеса.</p><button type="button">Подробнее <span>→</span></button></div>
+          </article>
+          <article class="service-card" data-service="commercial" tabindex="0">
+            <img src="img/3.jpg" alt="Коммерческое здание">
+            <div class="service-card__body"><span class="service-card__number">03</span><h3>Коммерческие объекты</h3><p>Функциональные производственные, торговые и складские здания.</p><button type="button">Подробнее <span>→</span></button></div>
+          </article>
         </div>
+        <div class="service-detail" id="service-detail" aria-live="polite"></div>
+      </div>
+    </section>
 
-    </div>
+    <section class="process section" aria-labelledby="process-title">
+      <div class="container"><p class="eyebrow eyebrow--dark">Как работаем</p><h2 id="process-title">Понятный путь к готовому объекту</h2>
+        <ol class="process__list">
+          <li><span>01</span><h3>Обсуждаем задачу</h3><p>Уточняем цели, бюджет и особенности участка.</p></li>
+          <li><span>02</span><h3>Готовим решение</h3><p>Составляем проект, смету и график работ.</p></li>
+          <li><span>03</span><h3>Строим и контролируем</h3><p>Координируем работы и держим вас в курсе.</p></li>
+          <li><span>04</span><h3>Сдаём результат</h3><p>Передаём объект, готовый к эксплуатации.</p></li>
+        </ol>
+      </div>
+    </section>
 
-    <!-- Нижняя полоса с копирайтом -->
-    <div class="footer-bottom">
-        <p>&copy; 2026 MySite. Все права защищены.</p>
-        <div class="footer-legal">
-            <a href="#">Политика конфиденциальности</a>
-            <a href="#">Договор оферты</a>
-        </div>
-    </div>
-</footer>
+    <section class="cta" id="contacts">
+      <div class="container cta__inner"><div><p class="eyebrow">Начнём с разговора</p><h2>Расскажите о вашем проекте</h2><p>Ответим на вопросы, сориентируем по срокам и предложим следующий шаг.</p></div><div class="cta__actions"><a class="button button--light" href="tel:+79202061240">Позвонить сейчас</a><a href="mailto:info@stroigarant.ru">info@stroigarant.ru</a></div></div>
+    </section>
+  </main>
 
-<script src="script.js"></script>
+  <footer class="footer">
+    <div class="container footer__inner"><a class="brand brand--footer" href="#top"><img src="img/logo.png" alt="СтройГарант"></a><div><strong>СтройГарант</strong><p>Строительство домов и коммерческих объектов под ключ.</p></div><address>г. Белгород<br>Пн–Вс: 9:00–20:00</address><div class="footer__social"><a href="#" aria-label="Telegram">Telegram</a><a href="#" aria-label="WhatsApp">WhatsApp</a></div></div>
+    <div class="container footer__bottom"><span>© 2026 СтройГарант. Все права защищены.</span><a href="#top">Наверх ↑</a></div>
+  </footer>
+
+  <div class="modal" id="callback-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-modal-close></div><div class="modal__dialog"><button class="modal__close" type="button" data-modal-close aria-label="Закрыть">×</button><p class="eyebrow eyebrow--dark">Обратный звонок</p><h2 id="modal-title">Обсудим ваш проект</h2><p>Оставьте номер — мы свяжемся с вами в рабочее время.</p><form class="callback-form"><label>Ваше имя<input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></label><label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label><button class="button" type="submit">Отправить заявку</button><p class="form-message" role="status"></p></form></div>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>
