@@ -13,11 +13,15 @@ if (menuButton && navigation) {
 
 const callbackModal = document.querySelector('#callback-modal');
 const serviceModal = document.querySelector('#service-modal');
+const yaModal = document.querySelector('#ya-form-modal');
+let _yaPreventTouch = null;
 const closeModal = modal => {
   if (!modal) return;
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  // remove touch prevention when modal closed
+  if (_yaPreventTouch) { document.removeEventListener('touchmove', _yaPreventTouch); _yaPreventTouch = null; }
 };
 if (callbackModal) {
   document.querySelectorAll('[data-modal-open]').forEach(button => button.addEventListener('click', () => {
@@ -27,6 +31,50 @@ if (callbackModal) {
     callbackModal.querySelector('input')?.focus();
   }));
   callbackModal.querySelectorAll('[data-modal-close]').forEach(button => button.addEventListener('click', () => closeModal(callbackModal)));
+}
+
+if (yaModal) {
+  document.querySelectorAll('[data-ya-open]').forEach(button => button.addEventListener('click', () => {
+    yaModal.classList.add('is-open');
+    yaModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const container = yaModal.querySelector('.ya-form-container');
+    if (!container.dataset.loaded) {
+      container.textContent = 'Загрузка формы...';
+      // Создаём iframe сразу — Яндекс форма требует быть именно в iframe
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://forms.yandex.ru/cloud/6a5794cf02848f0fbbd7712c?iframe=1';
+      iframe.name = 'ya-form-6a5794cf02848f0fbbd7712c';
+      iframe.frameBorder = '0';
+      iframe.style.width = '100%';
+      iframe.style.height = '720px';
+      iframe.style.border = '0';
+      container.innerHTML = '';
+      container.appendChild(iframe);
+      // set adaptive height so the form's submit button is visible across devices
+      const adjustHeight = () => {
+        // reduce padding on short viewports so iframe gets more space
+        const short = window.innerHeight < 900;
+        const padding = short ? 90 : 140; // chrome + margins
+        const max = Math.min(window.innerHeight - padding, 1200);
+        iframe.style.height = Math.max(300, max) + 'px';
+        // ensure container doesn't exceed viewport
+        container.style.maxHeight = (window.innerHeight - (short ? 56 : 120)) + 'px';
+      };
+      adjustHeight();
+      if (!container.dataset.resizeAttached) {
+        window.addEventListener('resize', adjustHeight);
+        container.dataset.resizeAttached = 'true';
+      }
+      container.dataset.loaded = 'true';
+    }
+    // prevent background scrolling but allow scrolling inside modal on touch devices
+    if (!_yaPreventTouch) {
+      _yaPreventTouch = function(e) { if (!yaModal.contains(e.target)) e.preventDefault(); };
+      document.addEventListener('touchmove', _yaPreventTouch, { passive: false });
+    }
+  }));
+  yaModal.querySelectorAll('[data-ya-modal-close]').forEach(button => button.addEventListener('click', () => closeModal(yaModal)));
 }
 
 const services = {
@@ -77,7 +125,7 @@ if (cards.length) {
 }
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { closeModal(callbackModal); closeModal(serviceModal); closeGallery(); }
+  if (event.key === 'Escape') { closeModal(callbackModal); closeModal(serviceModal); closeModal(yaModal); closeGallery(); }
   if (gallery?.classList.contains('is-open')) {
     if (event.key === 'ArrowLeft') showImage(galleryIndex - 1);
     if (event.key === 'ArrowRight') showImage(galleryIndex + 1);

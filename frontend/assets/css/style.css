@@ -149,6 +149,9 @@ button {
     transform: translateY(-2px)
 }
 
+/* More expressive Yandex-form open button */
+/* data-ya-open uses default .button styles */
+
 .button--small {
     min-height: 44px;
     padding: 11px 17px
@@ -452,6 +455,28 @@ h1 em {
     background: #f8e7e2
 }
 
+.button--cta {
+    background: #fff;
+    color: var(--accent);
+    border-color: #fff;
+    box-shadow: 0 14px 30px rgba(23, 33, 29, 0.14);
+    padding: 16px 28px;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.button--cta:hover {
+    background: #f8e7e2;
+    color: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+.button--cta:focus {
+    outline: 3px solid rgba(181, 59, 45, 0.16);
+}
+
 .cta__phone {
     font-weight: 800;
     text-decoration: none
@@ -645,13 +670,18 @@ h1 em {
     position: fixed;
     z-index: 20;
     inset: 0;
-    display: none;
     place-items: center;
-    padding: 20px
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease, visibility .22s ease;
 }
 
 .modal.is-open {
-    display: grid
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .modal__backdrop {
@@ -660,12 +690,32 @@ h1 em {
     background: rgba(11, 20, 15, .7)
 }
 
+.modal__backdrop {
+    opacity: 0;
+    transition: opacity .22s ease;
+}
+.modal.is-open .modal__backdrop { opacity: 1; }
+
 .modal__dialog {
     position: relative;
     width: min(100%, 480px);
     padding: 42px;
     background: #fff;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, .3)
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .3);
+    transform: translateY(10px) scale(.98);
+    opacity: 0;
+    transition: transform .28s cubic-bezier(.2,.9,.3,1), opacity .28s cubic-bezier(.2,.9,.3,1);
+}
+
+/* enable smooth native scrolling inside modal on iOS */
+.modal__dialog {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
+
+.modal.is-open .modal__dialog {
+    transform: none;
+    opacity: 1;
 }
 
 .modal__dialog h2 {
@@ -798,6 +848,127 @@ h1 em {
 .portfolio-hero {
     padding: 105px 0 75px;
     background: var(--paper)
+}
+
+/* Animation utilities */
+[data-animate] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s cubic-bezier(.2,.9,.3,1), transform .6s cubic-bezier(.2,.9,.3,1);
+    will-change: opacity, transform;
+}
+
+/* Visible state applied by JS */
+.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Variants */
+[data-animate="fade-in"] { transform: none; }
+[data-animate="fade-up"] { transform: translateY(20px); }
+[data-animate="slide-left"] { transform: translateX(-18px); }
+[data-animate="slide-right"] { transform: translateX(18px); }
+
+/* Slight stagger helpers (can be set inline via data-delay) */
+.reveal { will-change: opacity, transform; }
+
+@media (prefers-reduced-motion: reduce) {
+    [data-animate] { transition: none; transform: none; opacity: 1; }
+}
+
+/* Yandex form embed styling */
+.ya-form-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0 0;
+}
+.ya-form-wrapper iframe {
+    width: 100%;
+    max-width: 650px;
+    height: 680px;
+    border: 0;
+    box-shadow: 0 10px 30px rgba(23,33,29,0.12);
+}
+
+@media (max-width: 720px) {
+    .ya-form-wrapper iframe {
+        height: 820px;
+    }
+}
+
+@media (max-width: 420px) {
+    .ya-form-wrapper {
+        padding: 20px 12px 0;
+    }
+    .ya-form-wrapper iframe {
+        height: 1000px;
+    }
+}
+
+/* Modal form dialog styling */
+.ya-form-dialog {
+    width: min(100%, 820px);
+    max-width: 95vw;
+    padding: 12px; /* уменьшили отступ, чтобы iframe занимал больше места */
+    background: transparent;
+}
+.ya-form-container {
+    width: 100%;
+    padding: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 14px 40px rgba(23,33,29,0.08);
+    /* ensure container can grow but stay within viewport */
+    max-height: calc(100vh - 120px);
+}
+.ya-form-container {
+    -webkit-overflow-scrolling: touch;
+    overflow: auto; /* allow scrolling inside container if iframe needs it */
+}
+
+.modal__dialog {
+    /* allow modal content to scroll if iframe is tall */
+    max-height: calc(100vh - 56px);
+    overflow: auto;
+}
+
+.ya-form-container iframe {
+    display: block;
+    width: 100%;
+    height: 100%; /* JS will set exact pixel height on insertion */
+    border: 0;
+}
+.ya-form-container iframe {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
+
+@media (max-width: 720px) {
+    .ya-form-container { max-height: calc(100vh - 80px); }
+    .ya-form-container iframe { height: 100%; }
+}
+
+/* Handle short viewports (phones in landscape / small screens) */
+@media (max-height: 900px) {
+    .modal__dialog {
+        width: calc(100% - 20px);
+        max-width: 100vw;
+        height: 100vh;
+        max-height: 100vh;
+        margin: 0;
+        padding: 10px;
+        border-radius: 0;
+    }
+    .ya-form-dialog { padding: 8px; }
+    .ya-form-container {
+        max-height: calc(100vh - 56px);
+        border-radius: 6px;
+    }
+    .ya-form-container iframe { height: 100%; }
+    .modal__close { top: 8px; right: 10px; }
 }
 
 .portfolio-hero h1 {
