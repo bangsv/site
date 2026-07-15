@@ -87,10 +87,16 @@ document.querySelectorAll('.service-card').forEach(card => {
     const service = services[card.dataset.service];
     const image = card.querySelector('img');
     if (!serviceModal || !service || !image) return;
+    const modalImage = serviceModal.querySelector('.service-modal__image');
+    const source = image.currentSrc || image.src;
+    const absoluteSource = new URL(source, window.location.href).href;
+    const cacheBustedSource = `${absoluteSource}${absoluteSource.includes('?') ? '&' : '?'}v=${Date.now()}`;
     serviceModal.querySelector('h2').textContent = service.title;
     serviceModal.querySelector('.service-modal__text').textContent = service.text;
-    serviceModal.querySelector('.service-modal__image').src = image.src;
-    serviceModal.querySelector('.service-modal__image').alt = image.alt;
+    modalImage.src = cacheBustedSource;
+    modalImage.alt = image.alt || service.title;
+    modalImage.classList.remove('is-loaded');
+    modalImage.addEventListener('load', () => modalImage.classList.add('is-loaded'), { once: true });
     serviceModal.classList.add('is-open');
     serviceModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
