@@ -1,4 +1,4 @@
-document.body.classList.add('page--home');
+document.body.classList.add('page--portfolio');
 const commonScript = document.createElement('script');
-commonScript.src = 'script.js';
+commonScript.src = 'assets/js/script.js';
 document.body.append(commonScript);
