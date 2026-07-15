@@ -91,6 +91,7 @@ document.querySelectorAll('.service-card').forEach(card => {
     const source = image.currentSrc || image.src;
     const absoluteSource = new URL(source, window.location.href).href;
     const cacheBustedSource = `${absoluteSource}${absoluteSource.includes('?') ? '&' : '?'}v=${Date.now()}`;
+    document.querySelectorAll('.service-card').forEach(item => item.classList.toggle('is-active', item === card));
     serviceModal.querySelector('h2').textContent = service.title;
     serviceModal.querySelector('.service-modal__text').textContent = service.text;
     modalImage.src = cacheBustedSource;
@@ -102,6 +103,11 @@ document.querySelectorAll('.service-card').forEach(card => {
     document.body.style.overflow = 'hidden';
   };
   card.querySelector('button')?.addEventListener('click', openService);
+  card.addEventListener('click', () => {
+    if (card.dataset.service) {
+      openService();
+    }
+  });
   card.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openService(); }
   });
