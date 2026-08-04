@@ -46,9 +46,11 @@ if (yaModal) {
       iframe.src = 'https://forms.yandex.ru/cloud/6a5794cf02848f0fbbd7712c?iframe=1';
       iframe.name = 'ya-form-6a5794cf02848f0fbbd7712c';
       iframe.frameBorder = '0';
+      iframe.setAttribute('scrolling', 'yes');
       iframe.style.width = '100%';
       iframe.style.height = '720px';
       iframe.style.border = '0';
+      iframe.style.overflow = 'auto';
       container.innerHTML = '';
       container.appendChild(iframe);
       // set adaptive height so the form's submit button is visible across devices
@@ -56,8 +58,8 @@ if (yaModal) {
         // reduce padding on short viewports so iframe gets more space
         const short = window.innerHeight < 900;
         const padding = short ? 90 : 140; // chrome + margins
-        const max = Math.min(window.innerHeight - padding, 1200);
-        iframe.style.height = Math.max(300, max) + 'px';
+        const max = Math.min(window.innerHeight - padding, 1400);
+        iframe.style.height = Math.max(400, max) + 'px';
         // ensure container doesn't exceed viewport
         container.style.maxHeight = (window.innerHeight - (short ? 56 : 120)) + 'px';
       };
@@ -94,10 +96,17 @@ document.querySelectorAll('.service-card').forEach(card => {
     document.querySelectorAll('.service-card').forEach(item => item.classList.toggle('is-active', item === card));
     serviceModal.querySelector('h2').textContent = service.title;
     serviceModal.querySelector('.service-modal__text').textContent = service.text;
-    modalImage.src = cacheBustedSource;
-    modalImage.alt = image.alt || service.title;
     modalImage.classList.remove('is-loaded');
-    modalImage.addEventListener('load', () => modalImage.classList.add('is-loaded'), { once: true });
+    const preload = new Image();
+    preload.src = cacheBustedSource;
+    preload.onload = () => {
+      modalImage.src = cacheBustedSource;
+      modalImage.alt = image.alt || service.title;
+      modalImage.classList.add('is-loaded');
+    };
+    preload.onerror = () => {
+      modalImage.alt = image.alt || service.title;
+    };
     serviceModal.classList.add('is-open');
     serviceModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';

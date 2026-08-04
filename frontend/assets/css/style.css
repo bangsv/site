@@ -789,7 +789,15 @@ h1 em {
     max-height: 100%;
     object-fit: contain;
     object-position: center;
-    background: var(--paper)
+    background: var(--paper);
+    opacity: 1;
+    transition: opacity .25s ease;
+}
+.service-modal__image.is-loaded {
+    opacity: 1;
+}
+.service-modal__image:not(.is-loaded) {
+    opacity: 0;
 }
 
 .service-modal__content {
@@ -923,7 +931,7 @@ h1 em {
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 8px;
-    overflow: hidden;
+    overflow: auto !important;
     box-shadow: 0 14px 40px rgba(23,33,29,0.08);
     /* ensure container can grow but stay within viewport */
     max-height: calc(100vh - 120px);
