@@ -50,23 +50,9 @@ if (yaModal) {
       iframe.style.width = '100%';
       iframe.style.height = '720px';
       iframe.style.border = '0';
-      iframe.style.overflow = 'auto';
+      iframe.title = 'Форма обратной связи';
       container.innerHTML = '';
       container.appendChild(iframe);
-      // set adaptive height so the form's submit button is visible across devices
-      const adjustHeight = () => {
-        const short = window.innerHeight < 900;
-        const padding = short ? 56 : 90; // keep some space for close button and modal padding
-        const max = Math.max(400, window.innerHeight - padding);
-        iframe.style.height = max + 'px';
-        container.style.maxHeight = (window.innerHeight - 20) + 'px';
-        container.style.minHeight = (window.innerHeight - 20) + 'px';
-      };
-      adjustHeight();
-      if (!container.dataset.resizeAttached) {
-        window.addEventListener('resize', adjustHeight);
-        container.dataset.resizeAttached = 'true';
-      }
       container.dataset.loaded = 'true';
     }
     // prevent background scrolling but allow scrolling inside modal on touch devices

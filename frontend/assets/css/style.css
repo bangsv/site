@@ -927,6 +927,9 @@ h1 em {
 }
 .ya-form-container {
     width: 100%;
+    height: min(720px, calc(100vh - 56px));
+    height: min(720px, calc(100dvh - 56px));
+    min-height: 0;
     padding: 0;
     background: #fff;
     border: 1px solid var(--line);
@@ -969,12 +972,14 @@ h1 em {
         padding: 8px;
     }
     .ya-form-container {
-        max-height: calc(100vh - 20px);
-        min-height: calc(100vh - 20px);
+        height: calc(100vh - 36px);
+        height: calc(100dvh - 36px);
+        max-height: calc(100vh - 36px);
+        max-height: calc(100dvh - 36px);
     }
     .ya-form-container iframe {
-        height: 100%;
-        min-height: calc(100vh - 20px);
+        height: 720px;
+        min-height: 720px;
     }
 }
 
@@ -991,10 +996,13 @@ h1 em {
     }
     .ya-form-dialog { padding: 8px; }
     .ya-form-container {
+        height: calc(100vh - 56px);
+        height: calc(100dvh - 56px);
         max-height: calc(100vh - 56px);
+        max-height: calc(100dvh - 56px);
         border-radius: 6px;
     }
-    .ya-form-container iframe { height: 100%; }
+    .ya-form-container iframe { height: 720px; min-height: 720px; }
     .modal__close { top: 8px; right: 10px; }
 }
 
