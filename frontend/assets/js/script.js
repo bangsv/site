@@ -48,7 +48,6 @@ if (yaModal) {
       iframe.frameBorder = '0';
       iframe.setAttribute('scrolling', 'yes');
       iframe.style.width = '100%';
-      iframe.style.height = '720px';
       iframe.style.border = '0';
       iframe.title = 'Форма обратной связи';
       container.innerHTML = '';
