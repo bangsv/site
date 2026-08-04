@@ -55,13 +55,12 @@ if (yaModal) {
       container.appendChild(iframe);
       // set adaptive height so the form's submit button is visible across devices
       const adjustHeight = () => {
-        // reduce padding on short viewports so iframe gets more space
         const short = window.innerHeight < 900;
-        const padding = short ? 90 : 140; // chrome + margins
-        const max = Math.min(window.innerHeight - padding, 1400);
-        iframe.style.height = Math.max(400, max) + 'px';
-        // ensure container doesn't exceed viewport
-        container.style.maxHeight = (window.innerHeight - (short ? 56 : 120)) + 'px';
+        const padding = short ? 56 : 90; // keep some space for close button and modal padding
+        const max = Math.max(400, window.innerHeight - padding);
+        iframe.style.height = max + 'px';
+        container.style.maxHeight = (window.innerHeight - 20) + 'px';
+        container.style.minHeight = (window.innerHeight - 20) + 'px';
       };
       adjustHeight();
       if (!container.dataset.resizeAttached) {
