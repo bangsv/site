@@ -931,25 +931,29 @@ h1 em {
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 8px;
-    overflow: auto !important;
+    overflow-x: hidden;
+    overflow-y: auto;
     box-shadow: 0 14px 40px rgba(23,33,29,0.08);
     /* ensure container can grow but stay within viewport */
     max-height: calc(100vh - 120px);
 }
 .ya-form-container {
     -webkit-overflow-scrolling: touch;
-    overflow: auto; /* allow scrolling inside container if iframe needs it */
+    overflow-x: hidden;
+    overflow-y: auto; /* allow vertical scrolling inside container if iframe needs it */
 }
 
 .modal__dialog {
     /* allow modal content to scroll if iframe is tall */
     max-height: calc(100vh - 56px);
-    overflow: auto;
+    overflow-y: auto;
 }
 
 .ya-form-container iframe {
     display: block;
     width: 100%;
+    min-width: 100%;
+    max-width: 100%;
     height: 100%; /* JS will set exact pixel height on insertion */
     border: 0;
 }
