@@ -4202,10 +4202,10 @@ html[data-theme="dark"] .requisites-table td {
 
 .portfolio-toolbar__inner {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
     width: 100%;
     margin: 0;
     padding: 14px 0;
@@ -4214,6 +4214,9 @@ html[data-theme="dark"] .requisites-table td {
 .portfolio-filters {
     display: flex;
     flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 8px;
 }
 
@@ -4231,7 +4234,9 @@ html[data-theme="dark"] .requisites-table td {
     font-size: 13px;
     font-weight: 700;
     line-height: 1.35;
-    white-space: nowrap;
+    text-align: left;
+    white-space: normal;
+    max-width: 100%;
     transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
 }
 
@@ -4788,6 +4793,7 @@ html[data-theme="dark"] .portfolio-lightbox__tag {
 
 @media (max-width: 720px) {
     .portfolio-toolbar {
+        position: static;
         margin-left: -18px;
         margin-right: -18px;
         padding: 0 18px;
@@ -4801,19 +4807,17 @@ html[data-theme="dark"] .portfolio-lightbox__tag {
     }
 
     .portfolio-filters {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         width: 100%;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-    }
-
-    .portfolio-filters::-webkit-scrollbar {
-        display: none;
+        overflow: visible;
+        gap: 6px;
     }
 
     .portfolio-filter {
-        flex: none;
+        flex: 0 1 auto;
+        min-height: 36px;
+        padding: 7px 12px;
+        font-size: 12px;
     }
 
     .portfolio-grid {
@@ -4847,5 +4851,84 @@ html[data-theme="dark"] .portfolio-lightbox__tag {
 
     .portfolio-stats dt {
         font-size: 9px;
+    }
+}
+
+/* Портфолио в правой части шапки: после телефонов и кнопки «Обсудить проект» */
+
+.header__portfolio {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity .2s ease;
+}
+
+.header__portfolio:hover {
+    opacity: .72;
+}
+
+.header__portfolio[aria-current="page"] {
+    color: #f3cec6;
+}
+
+.header__portfolio[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -9px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+}
+
+.navigation .navigation__portfolio {
+    display: none;
+}
+
+@media (min-width: 861px) and (max-width: 1024px) {
+    .header__inner {
+        gap: 16px;
+    }
+
+    .header__search {
+        min-width: 130px;
+    }
+
+    .navigation {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 860px) {
+    .header__portfolio {
+        display: none;
+    }
+
+    .navigation .navigation__portfolio {
+        display: block;
+        margin-top: 10px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, .07);
+        color: #f3cec6;
+    }
+
+    .navigation .navigation__portfolio[aria-current="page"]::after {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-filter {
+        min-height: 34px;
+        padding: 6px 10px;
+        gap: 6px;
+        font-size: 11.5px;
     }
 }
