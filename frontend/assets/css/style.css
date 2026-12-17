@@ -137,10 +137,12 @@ h3 {
 
 .header__inner {
     position: relative;
-    min-height: 88px;
+    min-height: 136px;
     display: flex;
     align-items: center;
     gap: 32px;
+    padding-top: 20px;
+    padding-bottom: 64px;
 }
 
 .header__search {
@@ -270,16 +272,16 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
 .header__brand {
     position: absolute;
     z-index: 2;
-    top: calc(100% + 14px);
+    top: 78px;
     right: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 104px;
-    height: 100px;
-    padding: 12px;
+    width: 56px;
+    height: 56px;
+    padding: 8px;
     border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 26px;
+    border-radius: 18px;
     background: rgba(18, 29, 23, .4);
     box-shadow: 0 18px 42px rgba(7, 15, 11, .24);
     backdrop-filter: blur(14px);
@@ -2180,6 +2182,8 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
     .header__inner {
         min-height: 74px;
         gap: 16px;
+        padding-top: 0;
+        padding-bottom: 0;
     }
 
     .brand img {
@@ -3412,5 +3416,649 @@ html[data-theme="dark"] .requisites-table td {
     .service-motif,
     .service-motif * {
         animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   Визитка: строители на фото открыты, кнопки под фото, без анимаций
+   ========================================================================== */
+
+.page--home {
+    background: radial-gradient(60% 70% at 82% 0%, rgba(181, 59, 45, .14), transparent 62%), #090f0c;
+}
+
+.page--home .hero {
+    position: relative;
+    display: block;
+    min-height: 0;
+    height: clamp(300px, 58vh, 600px);
+    overflow: hidden;
+    background: #0e1713;
+}
+
+.page--home .hero__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+.page--home .hero__overlay {
+    background:
+        radial-gradient(75% 110% at 8% 0%, rgba(7, 14, 10, .87) 0%, rgba(7, 14, 10, .46) 48%, rgba(7, 14, 10, 0) 78%),
+        linear-gradient(180deg, rgba(8, 16, 11, .6) 0%, rgba(8, 16, 11, .2) 42%, rgba(8, 16, 11, .08) 100%);
+}
+
+.page--home .hero__content {
+    position: relative;
+    z-index: 1;
+    padding: 166px 0 0;
+}
+
+.page--home .hero__lead {
+    max-width: 560px;
+    margin-bottom: 0;
+}
+
+.home-directions {
+    position: relative;
+    padding: 28px 0 58px;
+    background:
+        radial-gradient(60% 90% at 85% 0%, rgba(181, 59, 45, .14), transparent 62%),
+        linear-gradient(180deg, #0e1713 0%, #090f0c 100%);
+}
+
+.page--home .hero__choices {
+    margin-top: 0;
+}
+
+/* На главной — только статика: мягкие наклоны букв остаются, движения нет. */
+
+.page--home .hero-choice,
+.page--home .hero-choice *,
+.page--home .hero__choices,
+.page--home .hero__photo,
+.page--home .hero__overlay,
+.page--home .hero__content,
+.page--home .hero__content * {
+    animation: none !important;
+    transition: none !important;
+}
+
+.page--home .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+}
+
+.page--home .hero-choice:hover {
+    border-color: rgba(255, 255, 255, .18);
+    box-shadow: 0 30px 64px rgba(5, 12, 8, .32), 0 2px 0 rgba(255, 255, 255, .04) inset;
+    transform: none;
+}
+
+.page--home .hero-choice:hover .hero-choice__image {
+    transform: none;
+}
+
+.page--home .hero-choice:hover .hero-choice__veil {
+    opacity: 1;
+}
+
+.page--home .hero-choice:hover .hero-choice__arrow {
+    border-color: rgba(255, 255, 255, .34);
+    background: rgba(255, 255, 255, .08);
+    transform: none;
+}
+
+.page--home .hero-choice:hover .hero-choice__title > span,
+.page--home .hero-choice:focus-visible .hero-choice__title > span {
+    transform: translateY(var(--y, 0)) rotate(var(--r, 0)) scale(var(--s, 1));
+}
+
+/* ==========================================================================
+   Забавный строитель-подсказчик на страницах услуг
+   ========================================================================== */
+
+.service-detail__cta-cluster {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+}
+
+.service-builder {
+    position: relative;
+    flex: none;
+    width: 168px;
+    height: 140px;
+    margin: 0 0 -2px -2px;
+    color: var(--ink);
+    pointer-events: none;
+}
+
+.service-builder__bubble {
+    position: absolute;
+    z-index: 3;
+    top: -7px;
+    left: 2px;
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 12px 12px 12px 4px;
+    background: #fff6e6;
+    box-shadow: 0 8px 18px rgba(23, 33, 29, .16);
+    color: #2a2118;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    line-height: 1.25;
+    white-space: nowrap;
+    transform: rotate(-4deg);
+    transform-origin: left bottom;
+    animation: builder-bubble 3.2s ease-in-out infinite;
+}
+
+.service-builder__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.builder-shadow {
+    fill: rgba(23, 33, 29, .14);
+}
+
+.builder-bob {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: builder-bob 2.4s ease-in-out infinite;
+}
+
+.builder-head {
+    transform-box: fill-box;
+    transform-origin: 50% 92%;
+    animation: builder-head 3.1s ease-in-out infinite alternate;
+}
+
+.builder-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: builder-blink 4.8s linear infinite;
+}
+
+.builder-mustache {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: builder-mustache 2.1s ease-in-out infinite alternate;
+}
+
+.builder-point {
+    transform-box: view-box;
+    transform-origin: 80px 86px;
+    animation: builder-point 1.65s ease-in-out infinite;
+}
+
+.builder-point-lines {
+    animation: builder-lines 1.65s ease-in-out infinite;
+}
+
+.builder-prop {
+    display: none;
+}
+
+.service-builder[data-motif="stainless"] .builder-prop--stainless,
+.service-builder[data-motif="metal"] .builder-prop--metal,
+.service-builder[data-motif="concrete"] .builder-prop--concrete,
+.service-builder[data-motif="private"] .builder-prop--private,
+.service-builder[data-motif="industrial"] .builder-prop--industrial,
+.service-builder[data-motif="networks"] .builder-prop--networks {
+    display: block;
+}
+
+.builder-prop--stainless {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: builder-wobble 2.3s ease-in-out infinite alternate;
+}
+
+.builder-steam {
+    animation: builder-steam 2.6s ease-out infinite;
+}
+
+.builder-steam--2 {
+    animation-delay: .8s;
+}
+
+.builder-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: builder-twinkle 1.8s ease-in-out infinite;
+}
+
+.builder-prop--metal {
+    transform-box: fill-box;
+    transform-origin: 92% 94%;
+    animation: builder-swing 1.25s ease-in-out infinite alternate;
+}
+
+.builder-prop--concrete {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: builder-bounce 1.9s ease-in-out infinite;
+}
+
+.builder-ring-dash {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: motif-spin 3.2s linear infinite;
+}
+
+.builder-dust {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: builder-dust 1.9s ease-in-out infinite;
+}
+
+.builder-dust--2 {
+    animation-delay: .7s;
+}
+
+.builder-prop--private {
+    transform-box: fill-box;
+    transform-origin: 15% 95%;
+    animation: builder-paint-roll 2.1s ease-in-out infinite alternate;
+}
+
+.builder-paint {
+    animation: builder-twinkle 1.6s ease-in-out infinite;
+}
+
+.builder-gear-teeth {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: motif-spin 4.2s linear infinite;
+}
+
+.builder-prop--industrial {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: builder-wobble 2s ease-in-out infinite alternate;
+}
+
+.builder-valve {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: motif-spin 3.6s linear infinite;
+}
+
+.builder-drop {
+    animation: builder-drip 1.8s ease-in infinite;
+}
+
+.builder-drop--2 {
+    animation-delay: .6s;
+}
+
+@keyframes builder-bob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2.5px);
+    }
+}
+
+@keyframes builder-head {
+    from {
+        transform: rotate(-2.5deg) translateY(0);
+    }
+
+    to {
+        transform: rotate(2deg) translateY(-1px);
+    }
+}
+
+@keyframes builder-blink {
+    0%,
+    43%,
+    47%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    45% {
+        transform: scaleY(.1);
+    }
+}
+
+@keyframes builder-mustache {
+    from {
+        transform: rotate(-2.5deg) scaleX(1);
+    }
+
+    to {
+        transform: rotate(2.5deg) scaleX(1.04);
+    }
+}
+
+@keyframes builder-point {
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0);
+    }
+
+    50% {
+        transform: translate(-4px, 1px) rotate(-2deg);
+    }
+}
+
+@keyframes builder-lines {
+    0%,
+    100% {
+        opacity: .25;
+        transform: translateX(0);
+    }
+
+    50% {
+        opacity: .95;
+        transform: translateX(-3px);
+    }
+}
+
+@keyframes builder-bubble {
+    0%,
+    100% {
+        transform: rotate(-4deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-2deg) translateY(-1.5px);
+    }
+}
+
+@keyframes builder-wobble {
+    from {
+        transform: rotate(-3deg);
+    }
+
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes builder-steam {
+    0% {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+    35% {
+        opacity: .9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes builder-twinkle {
+    0%,
+    100% {
+        opacity: .2;
+        transform: scale(.7) rotate(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1) rotate(12deg);
+    }
+}
+
+@keyframes builder-swing {
+    from {
+        transform: rotate(-16deg);
+    }
+
+    to {
+        transform: rotate(16deg);
+    }
+}
+
+@keyframes builder-bounce {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(4deg);
+    }
+}
+
+@keyframes builder-dust {
+    0%,
+    100% {
+        opacity: .2;
+        transform: translateY(0) scale(.7);
+    }
+
+    50% {
+        opacity: .9;
+        transform: translateY(-4px) scale(1);
+    }
+}
+
+@keyframes builder-paint-roll {
+    from {
+        transform: rotate(-13deg) translateY(0);
+    }
+
+    to {
+        transform: rotate(10deg) translateY(-3px);
+    }
+}
+
+@keyframes builder-drip {
+    0% {
+        opacity: 0;
+        transform: translateY(-3px) scale(.7);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(9px) scale(1);
+    }
+}
+
+/* ==========================================================================
+   Кнопка быстрого подъёма наверх
+   ========================================================================== */
+
+.back-to-top {
+    position: fixed;
+    z-index: 90;
+    right: 24px;
+    bottom: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    box-shadow: 0 16px 34px rgba(10, 20, 15, .28);
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity .28s ease, transform .28s ease, visibility .28s ease, background .25s ease;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: linear-gradient(135deg, var(--accent-dark) 0%, #7b241b 100%);
+    transform: translateY(-3px);
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid rgba(216, 134, 111, .45);
+    outline-offset: 3px;
+}
+
+.back-to-top__icon {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* ==========================================================================
+   Адаптивность визитки, строителя и кнопки наверх
+   ========================================================================== */
+
+@media (max-height: 820px) and (min-width: 861px) {
+    .page--home .hero {
+        height: 52vh;
+    }
+
+    .page--home .hero-choice,
+    .page--home .hero-choice__content {
+        min-height: 270px;
+    }
+
+    .home-directions {
+        padding: 22px 0 36px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .service-builder {
+        width: 148px;
+        height: 124px;
+    }
+}
+
+@media (max-width: 860px) {
+    .page--home .hero__content {
+        padding: 112px 0 0;
+    }
+
+    .home-directions {
+        padding: 22px 0 40px;
+    }
+
+    .service-builder {
+        width: 132px;
+        height: 110px;
+    }
+}
+
+@media (max-width: 720px) {
+    .service-builder {
+        width: 120px;
+        height: 100px;
+    }
+
+    .service-builder__bubble {
+        top: -4px;
+        left: 2px;
+        font-size: 10px;
+        padding: 4px 7px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page--home .hero {
+        height: clamp(230px, 44vh, 360px);
+    }
+
+    .page--home .hero__content {
+        padding: 100px 0 0;
+    }
+
+    .page--home .hero__lead {
+        max-width: 320px;
+        font-size: 15px;
+    }
+
+    .home-directions {
+        padding: 18px 0 34px;
+    }
+
+    .service-builder {
+        width: 98px;
+        height: 82px;
+        margin-left: -2px;
+    }
+
+    .service-builder__bubble {
+        top: -5px;
+        left: 0;
+        padding: 4px 6px;
+        border-radius: 9px 9px 9px 3px;
+        font-size: 9px;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 18px;
+        width: 46px;
+        height: 46px;
+    }
+
+    .back-to-top__icon {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-builder,
+    .service-builder * {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero-choice__title {
+        font-size: clamp(30px, 10.4vw, 40px);
+    }
+
+    .header__search .service-search__submit {
+        display: none;
+    }
+
+    .header__search .service-search__input {
+        padding: 0 28px 0 31px;
+        font-size: 11.5px;
+    }
+
+    .header__search .service-search__icon {
+        left: 11px;
+        width: 14px;
+        height: 14px;
+    }
+
+    .header__search .service-search__clear {
+        right: 3px;
+        width: 28px;
     }
 }

@@ -685,6 +685,21 @@
     var motion = root.querySelector('[data-service-motion]');
     if (motion) motion.setAttribute('data-motif', service.category);
 
+    var builder = root.querySelector('[data-service-builder]');
+    if (builder) {
+      var builderPhrases = {
+        stainless: 'Жми — сварим!',
+        metal: 'Жми — закрутим!',
+        concrete: 'Жми — отольём!',
+        private: 'Жми — построим!',
+        industrial: 'Жми — запустим!',
+        networks: 'Жми — подключим!'
+      };
+      builder.setAttribute('data-motif', service.category);
+      var bubble = builder.querySelector('.service-builder__bubble');
+      if (bubble) bubble.textContent = builderPhrases[service.category] || 'Жми сюда!';
+    }
+
     var related = category.services.filter(function (item) { return item.id !== service.id; });
     var relatedRoot = root.querySelector('[data-related-services]');
     if (relatedRoot) {
@@ -700,6 +715,42 @@
   /* Запуск                                                              */
   /* ------------------------------------------------------------------ */
 
+  function initBackToTop() {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'back-to-top';
+    button.setAttribute('aria-label', 'Наверх');
+    button.setAttribute('title', 'Наверх');
+    button.innerHTML = '<span class="back-to-top__icon" aria-hidden="true">↑</span>';
+    document.body.appendChild(button);
+
+    var ticking = false;
+
+    function update() {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var visible = scrollTop > 420;
+      button.classList.toggle('is-visible', visible);
+      button.setAttribute('aria-hidden', String(!visible));
+      button.tabIndex = visible ? 0 : -1;
+      ticking = false;
+    }
+
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+
+    button.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    });
+
+    update();
+  }
+
   function start() {
     initTheme();
     initMenu();
@@ -709,6 +760,7 @@
     renderBranchPage();
     renderServicePage();
     initReveal(document);
+    initBackToTop();
   }
 
   if (document.readyState === 'loading') {
