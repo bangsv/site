@@ -96,6 +96,17 @@
   /* Мобильное меню                                                      */
   /* ------------------------------------------------------------------ */
 
+  function closeMobileMenu() {
+    var navigation = document.querySelector('.navigation.is-open');
+    if (!navigation) return;
+    navigation.classList.remove('is-open');
+    var button = document.querySelector('.menu-toggle');
+    if (!button) return;
+    button.setAttribute('aria-expanded', 'false');
+    var label = button.querySelector('.sr-only');
+    if (label) label.textContent = 'Открыть меню';
+  }
+
   function initMenu() {
     var button = document.querySelector('.menu-toggle');
     var navigation = document.querySelector('.navigation');
@@ -149,6 +160,7 @@
 
     function openModal() {
       lastFocusedBeforeModal = document.activeElement;
+      closeMobileMenu();
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -196,6 +208,85 @@
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') closeModal();
     });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Реквизиты в подвале                                                 */
+  /* ------------------------------------------------------------------ */
+
+  function initRequisitesModal() {
+    var modal = document.querySelector('#requisites-modal');
+    if (!modal) return;
+    var lastFocused = null;
+    var closeButton = modal.querySelector('.modal__close');
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (closeButton) closeButton.focus();
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    document.querySelectorAll('[data-requisites-open]').forEach(function (button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        openModal();
+      });
+    });
+
+    modal.querySelectorAll('[data-requisites-close]').forEach(function (button) {
+      button.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeModal();
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Светлая и тёмная темы                                               */
+  /* ------------------------------------------------------------------ */
+
+  function initTheme() {
+    var root = document.documentElement;
+    var toggle = document.querySelector('[data-theme-toggle]');
+
+    function isDark() {
+      return root.getAttribute('data-theme') === 'dark';
+    }
+
+    function sync() {
+      var dark = isDark();
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+        toggle.setAttribute('title', dark ? 'Светлая тема' : 'Тёмная тема');
+        var label = toggle.querySelector('[data-theme-toggle-label]');
+        if (label) label.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#0d1310' : '#17211d');
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('oven-theme', next); } catch (e) { /* ignore */ }
+        sync();
+      });
+    }
+
+    sync();
   }
 
   /* ------------------------------------------------------------------ */
@@ -590,6 +681,10 @@
       imageEl.alt = service.title + ' — Овен';
     }
 
+    root.setAttribute('data-service-category', service.category);
+    var motion = root.querySelector('[data-service-motion]');
+    if (motion) motion.setAttribute('data-motif', service.category);
+
     var related = category.services.filter(function (item) { return item.id !== service.id; });
     var relatedRoot = root.querySelector('[data-related-services]');
     if (relatedRoot) {
@@ -606,8 +701,10 @@
   /* ------------------------------------------------------------------ */
 
   function start() {
+    initTheme();
     initMenu();
     initYandexModal();
+    initRequisitesModal();
     initSearchWidgets();
     renderBranchPage();
     renderServicePage();
