@@ -35,6 +35,6 @@ jobs:
             cd $REMOTE_PATH || exit 1
             git fetch origin main
             git reset --hard origin/main
-            docker compose pull
-            docker compose up -d --build
+            docker compose -f docker-compose.vps.yml pull
+            docker compose -f docker-compose.vps.yml up -d --build
           EOF

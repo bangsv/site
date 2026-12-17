@@ -1,0 +1,33 @@
+# Боевой запуск на VPS с SSL: docker compose -f docker-compose.vps.yml up -d --build
+# Нужны готовые сертификаты Let's Encrypt в ./certbot/conf/live/xn--b1agyb.site/.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: flask_backend
+    restart: unless-stopped
+    expose:
+      - "5000"
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/vps-ssl.conf:/etc/nginx/conf.d/default.conf:ro
+      # SSL
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - backend
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
